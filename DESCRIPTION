@@ -1,0 +1,12 @@
+Package: runlength
+Type: Package
+Title: Online Bayesian Segmentation of Sensor Streams
+Version: 0.1.0
+Authors@R: person("Vishal", "Ranaut", role = c("aut", "cre"),
+    email = "49563231+vishalranaut@users.noreply.github.com")
+Description: Detect changes in a scalar stream with a posterior over the age of the current segment.
+    Each observation either opens a fresh segment or extends a surviving segment, with a constant probability of reset before observing the new value.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports: stats
