@@ -25,3 +25,10 @@ stopifnot(identical(resumed$checkpoint, small$checkpoint),
 stopifnot(nrow(small$states) == 2, max(small$discarded) > 0,
           abs(sum(small$states$probability) - 1) < 1e-10,
           segment_stream(1)$reset == 1, inherits(try(segment_stream(NA_real_), silent = TRUE), "try-error"))
+
+saved <- segment_stream(c(1, 3, 2), hazard = 0.2, cap = 2)$checkpoint
+wrong_hazard <- try(segment_stream(4, 0.1, 2, saved), silent = TRUE)
+wrong_cap <- try(segment_stream(4, 0.2, 3, saved), silent = TRUE)
+stopifnot(inherits(wrong_hazard, "try-error"), inherits(wrong_cap, "try-error"),
+          identical(segment_stream(4, 0.2, 2, saved)$checkpoint,
+                    segment_stream(c(1, 3, 2, 4), 0.2, 2)$checkpoint))
